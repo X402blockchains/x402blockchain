@@ -24,6 +24,19 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
 
 
+def object_field(parent, field):
+    value = parent.get(field)
+    require(isinstance(value, dict), f"{field}: object required")
+    return value
+
+
+def object_list(parent, field):
+    value = parent.get(field)
+    require(isinstance(value, list) and bool(value), f"{field}: non-empty list required")
+    require(all(isinstance(item, dict) for item in value), f"{field}: object entries required")
+    return value
+
+
 def https_url(value, field, host=None):
     require(isinstance(value, str), f"{field}: URL must be a string")
     parsed = urlsplit(value)
@@ -47,28 +60,28 @@ def validate_project(project):
         if project.get(field) is not None:
             https_url(project[field], field)
     require(project.get("networks") == ["Base"], "Prepared basic approval scope must remain Base-only")
-    approval = project.get("approval", {})
+    approval = object_field(project, "approval")
     require(approval.get("status") == "approved_basic_directory", "Basic approval status required")
     require(approval.get("by") == "X402blockchains", "Maintainer approval required")
     decision = https_url(approval.get("decisionUrl"), "approval.decisionUrl", "github.com")
     require(decision.path.startswith("/X402blockchains/") and decision.fragment.startswith(
         ("pullrequestreview-", "issuecomment-")), "Approval must link a recorded maintainer decision")
     https_url(approval.get("submissionUrl"), "approval.submissionUrl", "github.com")
-    scan = project.get("x402scan", {})
+    scan = object_field(project, "x402scan")
     profile = https_url(scan.get("profile"), "x402scan.profile", "www.x402scan.com")
-    require(re.fullmatch(r"/server/[0-9a-f-]{36}", profile.path) is not None, "Exact x402scan server profile required")
+    require(re.fullmatch(r"/server/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", profile.path) is not None, "Exact x402scan server profile required")
     origin = https_url(scan.get("origin"), "x402scan.origin")
     require(origin.hostname == urlsplit(project["endpoint"]).hostname, "Endpoint and indexed origin must match")
-    publication = project.get("publication", {})
+    publication = object_field(project, "publication")
     require(publication.get("status") == "prepared_not_published" and publication.get("date") is None,
             "Preparation metadata must not claim website publication")
     require(type(publication.get("batch")) is int and publication["batch"] >= 1, "Positive integer batch required")
     require(isinstance(publication.get("prePublicationChecks"), list) and publication["prePublicationChecks"],
             "Publication checks required")
-    addresses = project.get("paymentAddresses", [])
+    addresses = object_list(project, "paymentAddresses")
     require(addresses and all(a.get("network") == "Base" and re.fullmatch(r"0x[0-9a-fA-F]{40}",
             a.get("address", "")) for a in addresses), "Valid Base receiving addresses required")
-    receipts = project.get("settlementExamples", [])
+    receipts = object_list(project, "settlementExamples")
     require(bool(receipts), "Sample settlement evidence required")
     for receipt in receipts:
         require(receipt.get("network") == "Base" and receipt.get("token") == "USDC", "Base USDC evidence required")
@@ -86,12 +99,18 @@ def validate_project(project):
 
 def validate_manifest(path):
     manifest = read_json(path)
-    projects = manifest.get("projects", [])
-    require(isinstance(projects, list) and bool(projects), "Non-empty project list required")
+    require(isinstance(manifest, dict), "Manifest must be an object")
+    projects = object_list(manifest, "projects")
     require(type(manifest.get("projectCount")) is int and manifest["projectCount"] == len(projects), "Project count mismatch")
     names = [project.get("name") for project in projects]
-    require(all(isinstance(name, str) for name in names) and len(set(names)) == len(names), "Duplicate or invalid project names")
-    batches = manifest.get("batches", [])
+    require(all(isinstance(name, str) and name.strip() for name in names), "Invalid project names")
+    require(len({name.strip().casefold() for name in names}) == len(names), "Duplicate project names")
+    batches = object_list(manifest, "batches")
+    for batch in batches:
+        require(type(batch.get("batch")) is int, "Batch number must be an integer")
+        members = batch.get("projects")
+        require(isinstance(members, list) and all(isinstance(name, str) for name in members),
+                "Batch projects must be a list of names")
     require([b.get("batch") for b in batches] == list(range(1, len(batches) + 1)), "Batch numbering must be consecutive")
     scheduled = [name for batch in batches for name in batch.get("projects", [])]
     require(len(scheduled) == len(names) and set(scheduled) == set(names), "Batch membership must cover each project once")
@@ -123,3 +142,4 @@ if __name__ == "__main__":
         main()
     except (ValueError, KeyError, TypeError, OSError) as error:
         raise SystemExit(f"Listing validation failed: {error}")
+

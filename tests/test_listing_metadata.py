@@ -53,6 +53,43 @@ class ListingValidationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "each project once"):
                 checker.validate_manifest(path)
 
+    def test_malformed_project_sections_are_rejected_cleanly(self):
+        for field in ("approval", "x402scan", "publication"):
+            for value in (None, [], "invalid"):
+                with self.subTest(field=field, value=value):
+                    project = copy.deepcopy(self.project)
+                    project[field] = value
+                    with self.assertRaisesRegex(ValueError, "object required"):
+                        checker.validate_project(project)
+        for field in ("paymentAddresses", "settlementExamples"):
+            for value in (None, {}, [None], ["invalid"]):
+                with self.subTest(field=field, value=value):
+                    project = copy.deepcopy(self.project)
+                    project[field] = value
+                    with self.assertRaises(ValueError):
+                        checker.validate_project(project)
+
+    def test_invalid_server_uuid_is_rejected(self):
+        self.project["x402scan"]["profile"] = "https://www.x402scan.com/server/" + "-" * 36
+        with self.assertRaisesRegex(ValueError, "Exact x402scan"):
+            checker.validate_project(self.project)
+
+    def test_malformed_manifest_is_rejected_cleanly(self):
+        invalid = [[], {**self.manifest, "projects": [None]},
+                   {**self.manifest, "batches": [None]},
+                   {**self.manifest, "batches": [{"batch": 1, "projects": None}]}]
+        duplicate = copy.deepcopy(self.manifest)
+        duplicate["projects"][1]["name"] = duplicate["projects"][0]["name"].upper()
+        invalid.append(duplicate)
+        for manifest in invalid:
+            with self.subTest(manifest_type=type(manifest).__name__):
+                with tempfile.TemporaryDirectory() as folder:
+                    path = Path(folder) / "manifest.json"
+                    path.write_text(json.dumps(manifest))
+                    with self.assertRaises(ValueError):
+                        checker.validate_manifest(path)
+
 
 if __name__ == "__main__":
     unittest.main()
+

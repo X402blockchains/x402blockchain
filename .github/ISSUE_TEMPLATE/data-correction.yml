@@ -2,16 +2,46 @@ name: Data correction
 description: Report incorrect metadata, attribution or payment data
 title: "[Data] "
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Use public evidence only. Never include API keys, private keys, signed payment authorizations, private contact details or customer data.
+        Link an existing report for the same correction instead of opening a duplicate.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Correction type
+      options:
+        - Project name, logo, website or documentation
+        - Transaction count or volume
+        - Wallet or facilitator attribution
+        - Missing or stale activity
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Affected public page URL
+      placeholder: https://x402blockchains.com/
+    validations:
+      required: true
   - type: textarea
     id: issue
     attributes:
-      label: Affected page and expected correction
+      label: Current value and expected correction
+      description: State what the page shows, what should change and why.
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
       label: Public evidence
-      description: Include network, exact UTC date range, transaction hashes, source links and counting definitions. Do not include secrets.
+      description: For metadata, link an official project source. For payment data, provide network, public transaction links, exact UTC period, tracked wallet role, asset and counting definition. Mark payment fields not applicable for metadata-only corrections.
     validations:
       required: true
+  - type: textarea
+    id: related
+    attributes:
+      label: Related application or earlier report
+      description: Link the original application, approved scope or duplicate report if available.

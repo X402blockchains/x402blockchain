@@ -74,6 +74,36 @@ class ListingValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Exact x402scan"):
             checker.validate_project(self.project)
 
+    def test_approval_must_belong_to_the_submitted_conversation(self):
+        self.project["approval"]["decisionUrl"] = (
+            "https://github.com/X402blockchains/x402-registry/pull/999999#issuecomment-123")
+        with self.assertRaisesRegex(ValueError, "same submission"):
+            checker.validate_project(self.project)
+
+    def test_approval_requires_a_real_comment_or_review_anchor(self):
+        for anchor in ("issuecomment-", "issuecomment-example", "pullrequestreview-0", "other-123"):
+            with self.subTest(anchor=anchor):
+                project = copy.deepcopy(self.project)
+                project["approval"]["decisionUrl"] = project["approval"]["submissionUrl"] + "#" + anchor
+                with self.assertRaisesRegex(ValueError, "recorded maintainer decision"):
+                    checker.validate_project(project)
+
+    def test_repository_homepage_is_not_a_submission(self):
+        self.project["approval"]["submissionUrl"] = "https://github.com/X402blockchains/x402-registry"
+        with self.assertRaisesRegex(ValueError, "issue or pull request"):
+            checker.validate_project(self.project)
+
+    def test_issue_comment_approval_is_supported(self):
+        self.project["approval"]["submissionUrl"] = "https://github.com/X402blockchains/x402-registry/issues/12"
+        self.project["approval"]["decisionUrl"] = self.project["approval"]["submissionUrl"] + "#issuecomment-123"
+        checker.validate_project(self.project)
+
+    def test_issue_cannot_claim_a_pull_request_review(self):
+        self.project["approval"]["submissionUrl"] = "https://github.com/X402blockchains/x402-registry/issues/12"
+        self.project["approval"]["decisionUrl"] = self.project["approval"]["submissionUrl"] + "#pullrequestreview-123"
+        with self.assertRaisesRegex(ValueError, "issue approval"):
+            checker.validate_project(self.project)
+
     def test_malformed_manifest_is_rejected_cleanly(self):
         invalid = [[], {**self.manifest, "projects": [None]},
                    {**self.manifest, "batches": [None]},
@@ -92,4 +122,5 @@ class ListingValidationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
 

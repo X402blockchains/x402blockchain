@@ -64,9 +64,16 @@ def validate_project(project):
     require(approval.get("status") == "approved_basic_directory", "Basic approval status required")
     require(approval.get("by") == "X402blockchains", "Maintainer approval required")
     decision = https_url(approval.get("decisionUrl"), "approval.decisionUrl", "github.com")
-    require(decision.path.startswith("/X402blockchains/") and decision.fragment.startswith(
-        ("pullrequestreview-", "issuecomment-")), "Approval must link a recorded maintainer decision")
-    https_url(approval.get("submissionUrl"), "approval.submissionUrl", "github.com")
+    submission = https_url(approval.get("submissionUrl"), "approval.submissionUrl", "github.com")
+    conversation = re.fullmatch(
+        r"/X402blockchains/[A-Za-z0-9_.-]+/(pull|issues)/[1-9][0-9]*/?", submission.path)
+    require(conversation is not None, "Approval submission must link an X402blockchains issue or pull request")
+    require(decision.path.rstrip("/") == submission.path.rstrip("/"),
+            "Approval decision must belong to the same submission")
+    require(re.fullmatch(r"(?:pullrequestreview|issuecomment)-[1-9][0-9]*", decision.fragment) is not None,
+            "Approval must link a recorded maintainer decision")
+    require(conversation.group(1) != "issues" or decision.fragment.startswith("issuecomment-"),
+            "An issue approval must link an issue comment, not a pull request review")
     scan = object_field(project, "x402scan")
     profile = https_url(scan.get("profile"), "x402scan.profile", "www.x402scan.com")
     require(re.fullmatch(r"/server/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", profile.path) is not None, "Exact x402scan server profile required")
@@ -142,4 +149,5 @@ if __name__ == "__main__":
         main()
     except (ValueError, KeyError, TypeError, OSError) as error:
         raise SystemExit(f"Listing validation failed: {error}")
+
 

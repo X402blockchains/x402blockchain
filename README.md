@@ -1,11 +1,11 @@
 <p align="center"><img src="branding/github-header.svg" width="100%" alt="X402blockchains"></p>
-<p align="center"><a href="https://x402blockchains.com/">Website</a> · <a href="https://x402blockchains.com/ai-agents-apps/">AI Agents & Apps</a> · <a href="https://x402blockchains.com/articles/">Articles</a> · <a href="https://x.com/x402blockchains">X</a></p>
+<p align="center"><a href="https://x402blockchains.com/">Website</a> · <a href="https://x402blockchains.com/ai-agents-apps/">AI Agents & Apps</a> · <a href="https://x402blockchains.com/articles/">Articles</a> · <a href="https://x402blockchains.com/arc/">Arc Explorer</a> · <a href="https://x.com/x402blockchains">X</a></p>
 
 # X402blockchains
 
 [![Listing metadata checks](https://github.com/X402blockchains/x402blockchain/actions/workflows/listing-metadata.yml/badge.svg)](https://github.com/X402blockchains/x402blockchain/actions/workflows/listing-metadata.yml)
 
-Discover x402 projects, AI agents, apps and facilitators across Base, Solana and BNB Chain. Explore project profiles and payment activity on the website.
+Discover x402 projects, AI agents, apps and facilitators across Base, Solana, BNB Chain and Arc. Explore project profiles and payment activity on the website.
 
 This is the **public community and showcase repository**, not the platform's full source. It contains public listing guides, approved metadata, articles, branding and a small static frontend example. Backend implementation and operational configuration are not distributed here.
 
@@ -13,6 +13,7 @@ This is the **public community and showcase repository**, not the platform's ful
 
 - [Apply through the public registry](https://github.com/X402blockchains/x402-registry)
 - [Open a project or facilitator application](https://github.com/X402blockchains/x402blockchain/issues/new/choose)
+- [Apply for an Arc project, API or facilitator listing](https://github.com/X402blockchains/arc-x402-registry/issues/new/choose)
 - [Read the listing guide](docs/LISTING-GUIDE.md)
 
 Provide an official website, working logo, documentation, public support, ownership evidence and supported payment networks. Paid services should include a successful transaction and matching delivery evidence. Never post credentials or usable payment authorizations. Approval and website publication are separate; listing is not a security audit or a guarantee of performance.

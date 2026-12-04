@@ -36,3 +36,9 @@ Each [project record](listings/prepared/2026-11-27/manifest.json) keeps its appr
 
 See [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md). Public visibility does not grant a new open-source licence; existing notices and applicable rights remain in place.
 
+
+## Direct application forms
+
+[Project, agent, app or API application](https://github.com/X402blockchains/x402-registry/issues/new?template=project.yml) · [Facilitator application](https://github.com/X402blockchains/x402-registry/issues/new?template=facilitator.yml) · [Report an application problem](https://github.com/X402blockchains/x402-registry/issues/new?template=application-help.yml)
+
+Sign in to GitHub, complete the form and select Submit new issue. No fork or pull request is required for this route. Existing applications remain valid; update their original thread rather than opening a duplicate. If a form cannot open, use a blank issue in the public registry and describe the problem without credentials or private information.

@@ -17,3 +17,9 @@ Do not include private contacts, credentials or usable signed payment authorizat
 Maintainers check the submitted public details, request missing evidence and record the reviewed scope. Approval is distinct from website publication and activity visibility. No submission guarantees an audit badge, transaction volume, placement or review deadline.
 
 For metadata corrections, provide the listing URL, the changed field and supporting public evidence. Data corrections should include the network, transaction hash and UTC period.
+
+## Direct application forms
+
+[Project, agent, app or API application](https://github.com/X402blockchains/x402-registry/issues/new?template=project.yml) · [Facilitator application](https://github.com/X402blockchains/x402-registry/issues/new?template=facilitator.yml) · [Report an application problem](https://github.com/X402blockchains/x402-registry/issues/new?template=application-help.yml)
+
+Sign in to GitHub, complete the form and select Submit new issue. No fork or pull request is required for this route. Existing applications remain valid; update their original thread rather than opening a duplicate. If a form cannot open, use a blank issue in the public registry and describe the problem without credentials or private information.

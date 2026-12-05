@@ -48,8 +48,3 @@ The [x402scan Brave configuration](https://github.com/Merit-Systems/x402scan/blo
 
 [Brave Search API](https://brave.com/search/api) is the first-party service information page. [Brave's official links page](https://brave.com/links/) identifies [@brave](https://x.com/brave).
 
----
-
-[![Prepared with Codex](https://img.shields.io/badge/Prepared_with-Codex-111827?style=flat)](https://openai.com/codex/)
-
-Prepared with Codex at the request of X402blockchains. Publication from the X402blockchains account is not a listing request or endorsement from Brave.

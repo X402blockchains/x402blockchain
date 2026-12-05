@@ -4,7 +4,7 @@ Explore the facilitators listed on [X402blockchains](https://x402blockchains.com
 
 **Brave record updated 5 December 2026 · Other entries retain the 9 October 2026 snapshot**
 
-These directory records link to website listings. Inclusion is not an application submitted by the named team, a security audit, or a new approval. Network labels below are those displayed on the website; independently reviewed approval scope is recorded separately. Current activity is available through each profile.
+These directory records link to website listings. Inclusion is not an application submitted by the named team, or a security audit. Directory-publication approval is recorded separately for each reviewed entry. Network labels below are those displayed on the website; independently reviewed approval scope is recorded separately. Current activity is available through each profile.
 
 | Logo | Facilitator | Networks displayed | Profile |
 | :---: | --- | --- | --- |
@@ -28,6 +28,8 @@ These directory records link to website listings. Inclusion is not an applicatio
 | — | **Treasure** | Base; Solana | [Explore →](https://x402blockchains.com/facilitators/treasure) |
 
 ## Brave listing record
+
+<p><a href="https://github.com/X402blockchains"><img src="https://avatars.githubusercontent.com/u/87576801?v=4" alt="X402blockchains GitHub logo" width="36" height="36"></a> <strong>Approved and listed by X402blockchains</strong><br>Directory publication approved 5 December 2026 · <a href="https://x402blockchains.com/facilitators/brave">Live facilitator profile</a></p>
 
 [<img src="https://www.x402scan.com/brave.png" alt="Brave logo" width="40" height="40"> **Brave — full facilitator details**](brave.md)
 

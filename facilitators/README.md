@@ -35,8 +35,6 @@ These directory records link to website listings. Inclusion is not an applicatio
 
 Private facilitator for the Brave Search API, settling USDC payments on Base mainnet. It does not accept outside merchant requests. [Explore transactions, volume and buyer activity](https://x402blockchains.com/facilitators/brave) · [Official @brave account](https://x.com/brave).
 
-[![Prepared with Codex](https://img.shields.io/badge/Prepared_with-Codex-111827?style=flat)](brave.md)
-
 ## X Pay listing record
 
 [Applicant submission and owner approval](https://github.com/X402blockchains/x402blockchain/issues/3#issuecomment-6065021276): Base mainnet directory inclusion is approved. BNB mainnet verification remains pending.

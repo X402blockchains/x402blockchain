@@ -1,4 +1,4 @@
-<p><img src="https://x402blockchains.com/assets/facilitator-logos/brave.png" alt="Brave logo" width="80" height="80"></p>
+<p><img src="https://www.x402scan.com/brave.png" alt="Brave logo" width="80" height="80"></p>
 
 # Brave facilitator
 
@@ -21,7 +21,7 @@ Brave operates a private x402 facilitator for the Brave Search API. It settles p
 | Official social account | https://x.com/brave |
 | Explorer activity | https://x402blockchains.com/facilitators/brave |
 | x402scan activity | https://www.x402scan.com/facilitators/brave |
-| Logo | [Brave logo](https://x402blockchains.com/assets/facilitator-logos/brave.png) |
+| Logo | [Brave logo](https://www.x402scan.com/brave.png) |
 | Branding accent recorded upstream | `#FB542B` |
 | First transaction date recorded upstream | 11 November 2026; this is the upstream configuration date, not a new independent first-transaction audit |
 | Record checked | 5 December 2026 |

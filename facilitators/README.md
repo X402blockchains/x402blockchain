@@ -2,9 +2,9 @@
 
 Explore the facilitators listed on [X402blockchains](https://x402blockchains.com/facilitators).
 
-**17 listings · Updated 9 October 2026**
+**Brave record updated 5 December 2026 · Other entries retain the 9 October 2026 snapshot**
 
-This directory mirrors website listings. Inclusion is not an application submitted by the named team, a security audit, or a new approval. Network labels below are those displayed on the website; independently reviewed approval scope is recorded separately. Current activity is available through each profile.
+These directory records link to website listings. Inclusion is not an application submitted by the named team, a security audit, or a new approval. Network labels below are those displayed on the website; independently reviewed approval scope is recorded separately. Current activity is available through each profile.
 
 | Logo | Facilitator | Networks displayed | Profile |
 | :---: | --- | --- | --- |
@@ -24,7 +24,16 @@ This directory mirrors website listings. Inclusion is not an application submitt
 | <img src="https://raw.githubusercontent.com/Merit-Systems/x402scan/main/apps/scan/public/mogami.png" alt="Mogami logo" width="32" height="32"> | **Mogami** | Base; Solana | [Explore →](https://x402blockchains.com/facilitators/mogami) |
 | <img src="https://raw.githubusercontent.com/Merit-Systems/x402scan/main/apps/scan/public/openfacilitator.svg" alt="OpenFacilitator logo" width="32" height="32"> | **OpenFacilitator** | Base; Solana | [Explore →](https://x402blockchains.com/facilitators/openfacilitator) |
 | <img src="https://raw.githubusercontent.com/Merit-Systems/x402scan/main/apps/scan/public/heurist.png" alt="Heurist logo" width="32" height="32"> | **Heurist** | Base; Solana | [Explore →](https://x402blockchains.com/facilitators/heurist) |
+| <img src="https://www.x402scan.com/brave.png" alt="Brave logo" width="32" height="32"> | **[Brave](brave.md)** | Base mainnet · USDC · private service | [Explore →](https://x402blockchains.com/facilitators/brave) |
 | — | **Treasure** | Base; Solana | [Explore →](https://x402blockchains.com/facilitators/treasure) |
+
+## Brave listing record
+
+[<img src="https://www.x402scan.com/brave.png" alt="Brave logo" width="40" height="40"> **Brave — full facilitator details**](brave.md)
+
+Private facilitator for the Brave Search API, settling USDC payments on Base mainnet. It does not accept outside merchant requests. [Explore transactions, volume and buyer activity](https://x402blockchains.com/facilitators/brave) · [Official @brave account](https://x.com/brave).
+
+[![Prepared with Codex](https://img.shields.io/badge/Prepared_with-Codex-111827?style=flat)](brave.md)
 
 ## X Pay listing record
 
@@ -40,4 +49,4 @@ For corrections, open an issue with the profile URL and supporting public docume
 
 ## Directory maintenance
 
-All 17 entries on the website were included in this snapshot. Treasure currently has no logo image on its website card. Logos remain linked to the image URLs used by the website; ownership stays with the respective projects. This file is a maintained snapshot, not an automatic synchronization job.
+The earlier 9 October snapshot contained 17 entries. Brave's separately documented record was added on 5 December 2026. This historical snapshot is not a current website total. Treasure had no logo image in the earlier snapshot. Logos remain linked to the image URLs used by the website; ownership stays with the respective projects. This file is a maintained snapshot, not an automatic synchronization job.

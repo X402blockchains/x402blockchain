@@ -42,3 +42,11 @@ See [Contributing](CONTRIBUTING.md) and [Security](SECURITY.md). Public visibili
 [Project, agent, app or API application](https://github.com/X402blockchains/x402-registry/issues/new?template=project.yml) · [Facilitator application](https://github.com/X402blockchains/x402-registry/issues/new?template=facilitator.yml) · [Report an application problem](https://github.com/X402blockchains/x402-registry/issues/new?template=application-help.yml)
 
 Sign in to GitHub, complete the form and select Submit new issue. No fork or pull request is required for this route. Existing applications remain valid; update their original thread rather than opening a duplicate. If a form cannot open, use a blank issue in the public registry and describe the problem without credentials or private information.
+
+## Read the journal
+
+The [X402blockchains Journal](https://x402blockchains.com/articles/) brings together payment guides, developer articles, AI agent stories and ecosystem news. Use the category menu or article search to find a topic; the latest-headlines bar links to recent articles.
+
+The homepage shows the [three newest published articles](https://x402blockchains.com/#x402-home-articles) after New Listings and above the footer, with their cover images, publication dates and links to the full articles. The journal remains the full article archive.
+
+To submit a contribution, use [Write an article](https://x402blockchains.com/articles/contribute.php). To report a correction, link the affected article and provide public supporting evidence through this repository's issue forms. Keep credentials and customer information out of submissions.

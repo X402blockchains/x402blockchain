@@ -2,6 +2,8 @@
 
 # Brave facilitator
 
+<p><a href="https://github.com/X402blockchains"><img src="https://avatars.githubusercontent.com/u/87576801?v=4" alt="X402blockchains GitHub logo" width="36" height="36"></a> <strong>Approved and listed by X402blockchains</strong><br>Directory publication approved 5 December 2026 · <a href="https://x402blockchains.com/facilitators/brave">Live facilitator profile</a></p>
+
 [Explorer profile](https://x402blockchains.com/facilitators/brave) · [Brave Search API](https://brave.com/search/api) · [Official X account: @brave](https://x.com/brave)
 
 Brave operates a private x402 facilitator for the Brave Search API. It settles payments for Brave Search only and does not accept outside merchant requests. Its documentation URL is not a public, general-purpose facilitator endpoint.

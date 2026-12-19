@@ -18,6 +18,12 @@ This is the **public community and showcase repository**, not the platform's ful
 
 Provide an official website, working logo, documentation, public support, ownership evidence and supported payment networks. Paid services should include a successful transaction and matching delivery evidence. Never post credentials or usable payment authorizations. Approval and website publication are separate; listing is not a security audit or a guarantee of performance.
 
+## List your facilitator
+
+Run an x402 facilitator? **[View the short requirements](https://github.com/X402blockchains/x402-registry/blob/main/FACILITATOR-LISTING.md)** and **[apply through the facilitator form](https://github.com/X402blockchains/x402-registry/issues/new?template=facilitator.yml)**.
+
+Include your official links and ownership, supported payments, API/access details, address roles, successful settlement examples and integration/recovery docs. The form has six required fields. Reply in your existing application if you have already submitted.
+
 ## Approved listing queue
 
 The [publication preparation queue](listings/prepared/2026-11-27/PUBLICATION_QUEUE.md) links 19 recorded basic directory approvals and their payment evidence. The proposed batches contain 5, 5, 5 and 4 projects. Final branding and route checks precede each publication; dates are not scheduled.

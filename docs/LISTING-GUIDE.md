@@ -23,3 +23,7 @@ For metadata corrections, provide the listing URL, the changed field and support
 [Project, agent, app or API application](https://github.com/X402blockchains/x402-registry/issues/new?template=project.yml) · [Facilitator application](https://github.com/X402blockchains/x402-registry/issues/new?template=facilitator.yml) · [Report an application problem](https://github.com/X402blockchains/x402-registry/issues/new?template=application-help.yml)
 
 Sign in to GitHub, complete the form and select Submit new issue. No fork or pull request is required for this route. Existing applications remain valid; update their original thread rather than opening a duplicate. If a form cannot open, use a blank issue in the public registry and describe the problem without credentials or private information.
+
+## Maintainer completion checklist
+
+Follow the [listing completion checklist](LISTING-COMPLETION.md) for approval, merging, publication checks, applicant notification and closing completed applications.

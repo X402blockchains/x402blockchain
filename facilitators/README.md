@@ -43,9 +43,11 @@ Private facilitator for the Brave Search API, settling USDC payments on Base mai
 
 ## Apply or update a listing
 
-[Submit a facilitator application](https://github.com/X402blockchains/x402blockchain/issues/new?template=facilitator.yml) with your name, website, logo, endpoint documentation, supported mainnet chain IDs, assets, public signer/settlement addresses, and settlement evidence. Never include private keys or API secrets.
+**[Short facilitator requirements →](https://github.com/X402blockchains/x402-registry/blob/main/FACILITATOR-LISTING.md)** · **[Apply as a facilitator →](https://github.com/X402blockchains/x402-registry/issues/new?template=facilitator.yml)**
 
-For corrections, open an issue with the profile URL and supporting public documentation. Maintainers review submissions manually. See the [listing guide](../docs/LISTING-GUIDE.md).
+Prepare official links and ownership, supported payments, API/access details, public address roles, existing settlement examples per requested mainnet and integration/recovery docs. Six required fields; no fork or application payment. An activity feed can be supplied separately for indexing.
+
+Already applied or need a correction? Reply in the original issue/PR with the profile URL and supporting public evidence. Maintainers review each application before publication.
 
 ## Directory maintenance
 
